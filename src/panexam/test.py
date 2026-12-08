@@ -30,6 +30,14 @@ class Test(metaclass=TestMeta):
     def __str__(self) -> str:
         return self.name
 
+    def __eq__(self, other) -> bool:
+        if isinstance(other, Test):
+            return self.name == other.name
+        return False
+
+    def __hash__(self) -> int:
+        return hash(self.name)
+
     def execute(self) -> Test.response:
         return True, ""
 

@@ -1,33 +1,10 @@
 import argparse
-import inspect
-import importlib
 import pkgutil
 from pathlib import Path
-import itertools
 from colorama import Fore
 import sys
 from .test import Test
-
-def getTestsInDir(dir: Path) -> list[Path]:
-    return list(dir.glob("*.px"))
-
-def extractTests(tests: Path | list[Path]) -> list[Path]:
-    if isinstance(tests, list):
-        return list(itertools.chain.from_iterable([extractTests(test) for test in tests]))
-
-    if tests.is_dir():
-        return extractTests(getTestsInDir(tests))
-    else:
-        return [tests]
-
-def getTestTypesInImport(moduleName: str) -> set[type[Test]]:
-    testTypes = set()
-    mod = importlib.import_module(moduleName, package="panexam")
-    for name, obj in inspect.getmembers(mod):
-        if inspect.isclass(obj) and obj.__module__ == mod.__name__:
-            if issubclass(obj, Test):
-                testTypes.add(obj)
-    return testTypes
+from .utils import getTestsInDir, extract, getTestTypesInImport, unbundle
 
 def main():
     parser = argparse.ArgumentParser(description="The Panexam tester.")
@@ -44,8 +21,8 @@ def main():
     if not args.tests:
         args.tests = getTestsInDir(Path.cwd())
 
-    tests: list[Path] = extractTests(args.tests)
-    tests: list[Test] = [Test.parse(test, testTypes) for test in tests]
+    tests: list[Path] = extract(args.tests)
+    tests: set[Test] = {Test.parse(test, testTypes) for test in tests}
     results: dict[Test, Test.response] = {}
 
     for test in tests:
