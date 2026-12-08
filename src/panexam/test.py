@@ -50,7 +50,16 @@ class Test(metaclass=TestMeta):
                 settings[setting] = value
 
         if testType == None:
-            testType = cls
+            for string in [settings["name"], *([settings["desc"]] if "desc" in settings else [])]:
+                for type in testTypes:
+                    if str(type).lower() in string.lower():
+                        testType = type
+                        break
+                else:
+                    continue
+                break
+            else:
+                testType = cls
         validParams = inspect.signature(testType).parameters
         settings = {key: value for key, value in settings.items() if key in validParams}
         return testType(**settings)
