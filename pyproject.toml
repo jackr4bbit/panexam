@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0", "setuptools_scm[toml]>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "panexam"
+dynamic = ["version"]
+description = "A test runner for everything."
+readme = "README.md"
+requires-python = ">=3.14"
+authors = [
+    { name = "Jack Huey", email = "jhhuey@icloud.com" }
+]
+dependencies = [
+    "icmplib~=3.0",
+    "colorama~=0.4"
+]
+
+[tool.setuptools]
+packages.find = { where = ["src"] }
+
+[project.scripts]
+px = "panexam.__main__:main"
+
+[tool.setuptools_scm]
