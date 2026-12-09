@@ -13,11 +13,11 @@ def main():
 
     args = parser.parse_args()
 
-    testTypes = set()
+    testTypes = getTestTypesInImport(".test")
     for module_info in pkgutil.iter_modules():
         if module_info.name.startswith("px_"):
             testTypes |= getTestTypesInImport(module_info.name)
-    testTypes |= getTestTypesInImport(".test")
+
     if not args.tests:
         args.tests = getTestsInDir(Path.cwd())
 
