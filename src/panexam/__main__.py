@@ -32,6 +32,9 @@ def main():
             results[test] = False, "An error occured while executing the test."
 
     total = len(results)
+    if total == 0:
+        print("No tests found.")
+        exit()
     successes = sum(result for result, output in results.values())
     percent = (successes / total) * 100
     good = percent == 100
