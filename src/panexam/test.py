@@ -20,8 +20,9 @@ class TestMeta(type):
         return hash(cls.name)
 
 class Test(metaclass=TestMeta):
-    type response = Test.response
     name: str = "default"
+
+    type response = tuple[bool, str]
 
     def __init__(self, name: str, desc: str | None = None):
         self.name = name
