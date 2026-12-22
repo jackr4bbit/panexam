@@ -29,5 +29,5 @@ def getTestTypesInImport(moduleName: str) -> set[type[Test]]:
                 testTypes.add(obj)
     return testTypes
 
-def unbundle(path: Path) -> list[str]:
+def unbundle(path: Path) -> list[Path]:
     return extract(zipfile.Path(path))
